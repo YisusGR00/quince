@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis 15 Años - ¡Comparte tus fotos!</title>
+    <style>
+        :root {
+            --primary: #d4af37;
+            --bg: #fdfbf7;
+            --text: #333;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: white;
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        h1 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+        p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+        input[type="text"] {
+            width: 85%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            text-align: center;
+        }
+        .upload-btn {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+            transition: transform 0.2s;
+        }
+        .upload-btn:active {
+            transform: scale(0.96);
+        }
+        input[type="file"] {
+            display: none;
+        }
+        #status {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+        .gallery {
+            margin-top: 25px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        .gallery img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>✨ Mis 15 Años ✨</h1>
+    <p>¡Gracias por acompañarme! Sube aquí las mejores fotos que tomes esta noche.</p>
+
+    <input type="text" id="guestName" placeholder="Coloca tu nombre y una dedicatoria">
+    <br>
+
+    <label for="fileInput" class="upload-btn">📸 Seleccionar o Tomar Fotos</label>
+    <input type="file" id="fileInput" accept="image/*" multiple>
+
+    <div id="status"></div>
+    <div class="gallery" id="gallery"></div>
+</div>
+
+<script>
+    // ==========================================
+    // PEGA AQUÍ LA URL DE TU WEB APP DE APPS SCRIPT:
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw6aBuu4B3rSVdXAzSvgO-OUf7JrJFmS-RpJ7r8IO7WAWKewslZGW1sSPibOLW6VLT6/exec";
+    // ==========================================
+
+    const fileInput = document.getElementById('fileInput');
+    const statusDiv = document.getElementById('status');
+    const galleryDiv = document.getElementById('gallery');
+    const guestNameInput = document.getElementById('guestName');
+
+    function fileToBase64(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => {
+                const base64 = reader.result.split(',')[1];
+                resolve(base64);
+            };
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+        });
+    }
+
+    fileInput.addEventListener('change', async (event) => {
+        const files = Array.from(event.target.files);
+        if (!files.length) return;
+
+        const guestName = guestNameInput.value.trim() || "Invitado";
+        statusDiv.style.color = "#d4af37";
+        statusDiv.innerText = `Subiendo ${files.length} foto(s) a Google Drive...`;
+
+        let uploadedCount = 0;
+
+        for (const file of files) {
+            try {
+                const base64Data = await fileToBase64(file);
+                const safeName = `${guestName.replace(/\s+/g, '_')}_${Date.now()}_${file.name}`;
+
+                const response = await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    // text/plain evita problemas de CORS con Google Apps Script
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        fileName: safeName,
+                        mimeType: file.type || 'image/jpeg',
+                        base64Data: base64Data,
+                        guestName: guestName
+                    })
+                });
+
+                const result = await response.json();
+                if (result.ok) {
+                    uploadedCount++;
+                    const previewUrl = URL.createObjectURL(file);
+                    const img = document.createElement('img');
+                    img.src = previewUrl;
+                    galleryDiv.prepend(img);
+                }
+            } catch (error) {
+                console.error("Error subiendo imagen:", error);
+            }
+        }
+
+        statusDiv.style.color = "#2e7d32";
+        statusDiv.innerText = `¡Listo! Se subieron ${uploadedCount} de ${files.length} foto(s) a Drive. 🎉`;
+        fileInput.value = "";
+    });
+</script>
+
+</body>
+</html>
