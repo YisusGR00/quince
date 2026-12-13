@@ -3,109 +3,218 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mis 15 Años - ¡Comparte tus fotos!</title>
+    <title>Mis 15 Años - ¡Ooh La La! Comparte tus fotos</title>
+    <!-- Fuentes elegantes estilo Fancy Nancy -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #d4af37;
-            --bg: #fdfbf7;
-            --text: #333;
+            --fuchsia: #e6007e;
+            --fuchsia-dark: #b30062;
+            --gold: #f5b800;
+            --gold-light: #ffe066;
+            --purple: #6a1b9a;
+            --pink-bg: #fff0f7;
+            --text: #4a154b;
         }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg);
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--pink-bg);
+            /* Fondo de lunares estilo Fancy Nancy */
+            background-image: 
+                radial-gradient(#ff99cc 2.5px, transparent 2.5px),
+                radial-gradient(#f5b800 2px, var(--pink-bg) 2px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
             color: var(--text);
             margin: 0;
-            padding: 20px;
+            padding: 20px 15px;
             display: flex;
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
+            box-sizing: border-box;
         }
+
         .container {
             max-width: 500px;
             width: 100%;
-            background: white;
-            padding: 30px 20px;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            background: rgba(255, 255, 255, 0.96);
+            padding: 35px 22px;
+            border-radius: 30px;
+            border: 4px dashed var(--gold);
+            box-shadow: 0 12px 30px rgba(230, 0, 126, 0.2), inset 0 0 15px rgba(255, 192, 203, 0.4);
             text-align: center;
+            position: relative;
+            box-sizing: border-box;
         }
-        h1 {
-            color: var(--primary);
-            font-size: 2rem;
-            margin-bottom: 5px;
+
+        /* Corona decorativa superior */
+        .crown-badge {
+            font-size: 2.5rem;
+            margin-top: -15px;
+            margin-bottom: -5px;
+            display: block;
+            filter: drop-shadow(0 3px 5px rgba(245, 184, 0, 0.5));
+            animation: float 3s ease-in-out infinite;
         }
-        p {
-            color: #666;
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(-3deg); }
+            50% { transform: translateY(-6px) rotate(3deg); }
+        }
+
+        .subtitle-french {
             font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--purple);
+            margin-bottom: 2px;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            color: var(--fuchsia);
+            font-size: 3.3rem;
+            font-weight: normal;
+            margin: 0 0 10px 0;
+            line-height: 1.1;
+            text-shadow: 2px 2px 0px var(--gold-light);
+        }
+
+        p {
+            color: #6d286e;
+            font-size: 1rem;
+            line-height: 1.5;
             margin-bottom: 25px;
         }
-        input[type="text"] {
-            width: 85%;
-            padding: 12px;
-            margin-bottom: 20px;
-            border: 1px solid #ddd;
-            border-radius: 10px;
-            font-size: 1rem;
-            text-align: center;
+
+        .fancy-word {
+            color: var(--fuchsia);
+            font-weight: 700;
+            font-style: italic;
         }
+
+        input[type="text"] {
+            width: 88%;
+            padding: 14px 18px;
+            margin-bottom: 22px;
+            border: 2px solid #ff80bf;
+            background-color: #fff9fc;
+            border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            color: var(--text);
+            text-align: center;
+            outline: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(230, 0, 126, 0.08);
+        }
+
+        input[type="text"]::placeholder {
+            color: #b87bb9;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 12px rgba(245, 184, 0, 0.45);
+            background-color: #ffffff;
+        }
+
         .upload-btn {
-            background-color: var(--primary);
+            background: linear-gradient(135deg, var(--fuchsia) 0%, #ff4da6 50%, var(--purple) 100%);
             color: white;
-            padding: 15px 30px;
-            border: none;
+            padding: 16px 32px;
+            border: 3px solid var(--gold-light);
             border-radius: 50px;
             font-size: 1.1rem;
-            font-weight: bold;
+            font-weight: 700;
             cursor: pointer;
             display: inline-block;
-            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
-            transition: transform 0.2s;
+            box-shadow: 0 6px 20px rgba(230, 0, 126, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.25);
         }
+
+        .upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(230, 0, 126, 0.55);
+        }
+
         .upload-btn:active {
             transform: scale(0.96);
         }
+
         input[type="file"] {
             display: none;
         }
+
         #status {
-            margin-top: 20px;
-            font-weight: bold;
-            color: #2e7d32;
+            margin-top: 22px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--purple);
+            min-height: 24px;
         }
+
         .gallery {
             margin-top: 25px;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
+            gap: 10px;
         }
+
         .gallery img {
             width: 100%;
             height: 100px;
             object-fit: cover;
-            border-radius: 8px;
+            border-radius: 14px;
+            border: 3px solid var(--gold);
+            box-shadow: 0 4px 10px rgba(106, 27, 154, 0.2);
+            transition: transform 0.2s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .footer-deco {
+            margin-top: 22px;
+            font-size: 0.85rem;
+            color: #a64ca6;
+            font-weight: 700;
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>✨ Mis 15 Años ✨</h1>
-    <p>¡Gracias por acompañarme! Sube aquí las mejores fotos que tomes esta noche.</p>
+    <span class="crown-badge">👑🦋✨</span>
+    <div class="subtitle-french">✨ Ooh La La! ✨</div>
+    <h1>Mis 15 Años</h1>
+    <p>
+        ¡Qué noche tan <span class="fancy-word">magnifique</span>! 🎀<br>
+        Comparte aquí tus fotos más <span class="fancy-word">fabulosas</span> y elegantes de esta celebración.
+    </p>
 
-    <input type="text" id="guestName" placeholder="Coloca tu nombre y una dedicatoria">
+    <input type="text" id="guestName" placeholder="Tu nombre y una dedicatoria fancy ✨">
     <br>
 
-    <label for="fileInput" class="upload-btn">📸 Seleccionar o Tomar Fotos</label>
+    <label for="fileInput" class="upload-btn">📸 Subir Fotos Glamurosas</label>
     <input type="file" id="fileInput" accept="image/*" multiple>
 
     <div id="status"></div>
     <div class="gallery" id="gallery"></div>
+
+    <div class="footer-deco">🦋 Merci beaucoup por acompañarme 🎀</div>
 </div>
 
 <script>
     // ==========================================
-    // PEGA AQUÍ LA URL DE TU WEB APP DE APPS SCRIPT:
+    // TU URL DE WEB APP DE APPS SCRIPT:
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw6aBuu4B3rSVdXAzSvgO-OUf7JrJFmS-RpJ7r8IO7WAWKewslZGW1sSPibOLW6VLT6/exec";
     // ==========================================
 
@@ -130,9 +239,9 @@
         const files = Array.from(event.target.files);
         if (!files.length) return;
 
-        const guestName = guestNameInput.value.trim() || "Invitado";
-        statusDiv.style.color = "#d4af37";
-        statusDiv.innerText = `Subiendo ${files.length} foto(s) a Google Drive...`;
+        const guestName = guestNameInput.value.trim() || "Invitado_Fancy";
+        statusDiv.style.color = "#e6007e";
+        statusDiv.innerText = `✨ Subiendo ${files.length} foto(s) súper chic... ✨`;
 
         let uploadedCount = 0;
 
@@ -143,7 +252,6 @@
 
                 const response = await fetch(APPS_SCRIPT_URL, {
                     method: 'POST',
-                    // text/plain evita problemas de CORS con Google Apps Script
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify({
                         fileName: safeName,
@@ -166,8 +274,8 @@
             }
         }
 
-        statusDiv.style.color = "#2e7d32";
-        statusDiv.innerText = `¡Listo! Se subieron ${uploadedCount} de ${files.length} foto(s) a Drive. 🎉`;
+        statusDiv.style.color = "#6a1b9a";
+        statusDiv.innerText = `¡Voila! Se guardaron ${uploadedCount} de ${files.length} foto(s) fabulosas. 👑🦋`;
         fileInput.value = "";
     });
 </script>
